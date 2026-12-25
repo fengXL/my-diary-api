@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: my-diary-api
+  profiles:
+    active: dev
+
+# MyBatis 配置
+mybatis:
+  # Mapper XML 文件位置
+  mapper-locations: classpath*:mapper/**/*.xml
+  # 实体类别名扫描包
+  type-aliases-package: com.mydiary.entity
+  configuration:
+    # 数据库下划线字段自动映射为 Java 驼峰属性
+    map-underscore-to-camel-case: true
+    # 关闭二级缓存（分布式/多实例场景容易出脏读，按需开启）
+    cache-enabled: false
+
+# PageHelper 分页插件
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+  support-methods-arguments: true
+
+# OpenAPI 文档（可导入 Apifox）
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

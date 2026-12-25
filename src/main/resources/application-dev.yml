@@ -1,0 +1,29 @@
+# 开发环境配置（连接本地 MySQL）
+# 当前默认连接信息已验证可用（localhost:3306，root/123456），换密码后同步修改下方占位默认值
+# 数据库已通过 db/init.sql 初始化，如需重建: mysql -uroot -p < db/init.sql
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:my_diary}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:123456} # 本地 MySQL 密码，按需修改
+    hikari:
+      pool-name: MyDiaryHikariPool
+      minimum-idle: 5
+      maximum-pool-size: 10
+      connection-timeout: 30000
+
+logging:
+  level:
+    # 开发环境打印 MyBatis SQL 日志
+    com.mydiary.mapper: debug
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173
