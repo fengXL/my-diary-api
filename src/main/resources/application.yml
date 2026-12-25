@@ -26,3 +26,13 @@ pagehelper:
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
+
+# 应用自定义配置（对应 AppProperties）
+app:
+  cors:
+    allowed-origins: http://localhost:5173
+  auth:
+    # JWT 签名密钥：生产环境必须通过环境变量 JWT_SECRET 覆盖，禁止使用默认值上线
+    jwt-secret: ${JWT_SECRET:my-diary-dev-secret-please-change-in-prod}
+    # token 有效期（小时）：7 天
+    token-expire-hours: 168

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mydiary.mapper.UserMapper">
+
+    <!-- 全字段列清单，查询复用 -->
+    <sql id="allColumns">
+        id, username, password, nickname, create_time, update_time
+    </sql>
+
+    <!-- 结果映射：下划线列 → 驼峰属性（map-underscore-to-camel-case 已开启，此处显式声明便于维护） -->
+    <resultMap id="userResultMap" type="com.mydiary.entity.User">
+        <id property="id" column="id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="nickname" column="nickname"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <!-- 新增用户：useGeneratedKeys 回填自增ID -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user (username, password, nickname)
+        VALUES (#{username}, #{password}, #{nickname})
+    </insert>
+
+    <select id="findByUsername" resultMap="userResultMap">
+        SELECT
+        <include refid="allColumns"/>
+        FROM user
+        WHERE username = #{username}
+    </select>
+
+    <select id="findById" resultMap="userResultMap">
+        SELECT
+        <include refid="allColumns"/>
+        FROM user
+        WHERE id = #{id}
+    </select>
+
+    <update id="updatePassword">
+        UPDATE user
+        SET password = #{newPassword}
+        WHERE id = #{id}
+    </update>
+
+</mapper>
